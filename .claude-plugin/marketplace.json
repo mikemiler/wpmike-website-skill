@@ -1,0 +1,11 @@
+{
+  "name": "wpmike",
+  "owner": { "name": "WP Mike" },
+  "plugins": [
+    {
+      "name": "wpmike-website",
+      "source": "./",
+      "description": "Build your website locally with Claude and launch or update it on WP Mike Websites."
+    }
+  ]
+}
