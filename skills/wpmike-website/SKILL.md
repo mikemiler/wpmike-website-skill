@@ -26,7 +26,7 @@ Call `list_websites`.
 - One uploaded website: use it.
 - Several: ask which one.
 - None, or the user wants a new one: `create_website` with the name. It is free; after the first upload it runs as a free preview.
-- A website whose source is not `upload` was built with the WP Mike AI editor. It cannot be downloaded here; point the user to its `app_url`.
+- A website whose source is `ai` was built with the WP Mike AI. If its `plan.name` is `hosting`, work on it like an uploaded one: `download_website` first, then edit and upload. Its contact form script is not in the download (the hosting plan runs no server code), so replace the form with a mailto link or an external form service. If its plan is `ai`, it is edited online in the app; point the user to its `app_url`. Before buying, they can choose the hosting plan there instead.
 
 Remember the `website_id` in the project folder in `.wpmike.json` (`{"website_id": "..."}`) so later sessions skip this step.
 Add `.wpmike.json` to `.gitignore` if the folder is a git repository.
