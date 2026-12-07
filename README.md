@@ -39,5 +39,26 @@ Claude never buys anything for you and publishes a draft only when you say so.
 - `skills/wpmike-website/SKILL.md`: the workflow for Claude.
 - `skills/wpmike-website/scripts/pack.py`: packs and checks the folder before the upload (Python 3, no extra packages).
 - `.mcp.json`, `.claude-plugin/`: Claude Code plugin with the WP Mike connector.
+- `assets/icon.png`: plugin icon.
 
 Hosting rules: static files only (HTML, CSS, JS, images, fonts, videos, PDF), no PHP, at most 200 MB and 2,000 files.
+
+## Data and network access
+
+The plugin runs no hooks and nothing in the background. Claude only contacts these places, and only when you ask it to work on your website:
+
+- **WP Mike connector** at `https://apps.wpmike.com/websites/mcp`: signs you in (email code) and lists, creates, uploads, publishes or downloads the websites in your WP Mike account. It receives the files and details Claude passes to the tools, never your conversation.
+- **Website download** from `https://apps.wpmike.com/api/site-zip.php` (one-time link returned by `download_website`), fetched with `curl` into a temporary file.
+- **ZIP upload** with `curl` to the one-time upload address returned by `get_upload_url`. It points to WP Mike's file storage at Supabase (`*.supabase.co`).
+- **Your published website** on its WP Mike address, if Claude opens it to check the result.
+
+`scripts/pack.py` runs only on your computer: it packs and checks the folder and makes no network connection. Every upload is checked automatically for abuse (partly with an AI model from Anthropic); see the privacy policy.
+
+- Documentation: https://apps.wpmike.com/claude/
+- Privacy policy: https://apps.wpmike.com/privacy/
+- Terms: https://apps.wpmike.com/terms/
+- Support: https://apps.wpmike.com/websites/contact or mike@wp-mike.com
+
+## License
+
+MIT, see `LICENSE`.
