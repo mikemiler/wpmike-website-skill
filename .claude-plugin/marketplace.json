@@ -1,6 +1,9 @@
 {
   "name": "wpmike",
-  "owner": { "name": "WP Mike" },
+  "description": "WP Mike plugins for Claude: build, launch and update websites on WP Mike Websites.",
+  "owner": {
+    "name": "WP Mike"
+  },
   "plugins": [
     {
       "name": "wpmike-website",
