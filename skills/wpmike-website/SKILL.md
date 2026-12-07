@@ -1,6 +1,6 @@
 ---
 name: wpmike-website
-description: Build a static website (HTML, CSS, JavaScript) in the chat or locally and launch or update it on WP Mike Websites (apps.wpmike.com). Use when the user wants to put a website online that you built together in the chat, edit their WP Mike website, pull the current version, upload a new version, put a local website online, check a draft, or publish it. Needs the WP Mike Websites MCP connector.
+description: Build a static website (HTML, CSS, JavaScript) in the chat or locally and launch or update it on WP Mike Websites (apps.wpmike.com). Use when the user wants a new website for their business or trade ("build me a website and put it online", "Website für meinen Betrieb"), wants to put a website online that you built together in the chat, edit their WP Mike website, pull the current version, upload a new version, put a local website online, check a draft, or publish it. Needs the WP Mike Websites MCP connector.
 ---
 
 # WP Mike Websites: build in the chat or locally, launch in one step
@@ -36,6 +36,26 @@ Call `list_websites`.
 
 Remember the `website_id` in the project folder in `.wpmike.json` (`{"website_id": "..."}`) so later sessions skip this step.
 Add `.wpmike.json` to `.gitignore` if the folder is a git repository.
+
+## New website from scratch: ask first
+
+When the user wants a new website and has not given the content yet (for example a craftsman: "build me a website and put it online"),
+ask in **one** short message before writing any HTML. Ask only for what you cannot know; offer sensible defaults for the rest.
+
+1. Business name and trade, town or region served.
+2. Main services or products (three to six are enough), anything that sets them apart (Meisterbetrieb, since when, emergency service).
+3. Contact: phone, email, address, opening hours. WhatsApp or a booking service if they use one.
+4. Logo, photos or colours, if they have them. Otherwise say you will use a clean design without photos and they can send pictures later.
+5. Impressum (for a business in Germany): owner or company name with legal form, address, VAT ID if any.
+   For regulated trades also the job title (e.g. Malermeister), the country where it was awarded and the chamber
+   (e.g. Handwerkskammer), and the register entry if any.
+6. Domain wish (e.g. maler-mustermann.de). An own domain is included in every plan; it is chosen in the app after buying,
+   so the first version runs on a free preview address.
+
+Never invent legal details (Impressum, VAT ID, chamber, register). If something is missing, put a clearly marked placeholder
+like `[USt-IdNr. ergänzen]` and list the gaps for the user when you show the preview.
+Build pages: Start, Leistungen, Kontakt, Impressum, Datenschutz (plus more if useful). Contact by `tel:` and `mailto:` links, no forms.
+The Datenschutz page must name every external service the site loads (fonts, maps, videos); prefer none.
 
 ## A. From the chat: `upload_files`
 
@@ -93,7 +113,12 @@ From `get_website`:
 - `status: failed` or `last_upload.error`: say what went wrong in plain words and how to fix it, then repeat step 4.
 - The check report (`report`, with `issues`): list errors first, then hints, each with its fix. Offer to fix what you can in the local files. The report never changes files on the server.
 - Before the hosting is bought, the new version replaces the free preview right away: give the `live.url`.
-  The free preview ends at `plan.preview_ends_at`. To keep it online the user buys hosting (`plan.price`) in the app: give `app_url`.
+  The free preview is public but hidden from search engines and ends at `plan.preview_ends_at` (tell the user the date).
+  To keep it online the user buys hosting in the app: give `app_url` and the prices from `plan.price`
+  (hosting 9 $ a month or 90 $ a year, edits by upload; 29 $ a month with the AI website builder). An own domain is included in every plan
+  and is chosen in the app after buying.
+- `live.in_review` or `draft.in_review` is true: the upload is being checked by WP Mike. Tell the user it shows a "being reviewed"
+  notice until then and they get an email; do not try to work around it.
 - After the hosting is bought, the new version is a **draft**: give `draft.url` (from `upload_files`: `preview_url`) and ask the user to look at it.
 
 ## 6. Publish the draft
