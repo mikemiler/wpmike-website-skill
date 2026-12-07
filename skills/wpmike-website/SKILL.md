@@ -1,14 +1,20 @@
 ---
 name: wpmike-website
-description: Build a static website (HTML, CSS, JavaScript) locally and launch or update it on WP Mike Websites (apps.wpmike.com). Use when the user wants to edit their WP Mike website locally, pull the current version, upload a new version, put a local website online, check a draft, or publish it. Needs the WP Mike Websites MCP connector.
+description: Build a static website (HTML, CSS, JavaScript) in the chat or locally and launch or update it on WP Mike Websites (apps.wpmike.com). Use when the user wants to put a website online that you built together in the chat, edit their WP Mike website, pull the current version, upload a new version, put a local website online, check a draft, or publish it. Needs the WP Mike Websites MCP connector.
 ---
 
-# WP Mike Websites: build locally, launch with one command
+# WP Mike Websites: build in the chat or locally, launch in one step
 
 WP Mike Websites hosts static websites (HTML, CSS, JavaScript, images, fonts, videos).
-The user builds the site in a local folder with you; this skill pulls it from and pushes it to WP Mike
+The user builds the site with you, in this chat or in a local folder; this skill puts it online
 through the MCP connector `wpmike` (tools `list_websites`, `get_website`, `create_website`,
-`download_website`, `get_upload_url`, `import_upload`, `publish_draft`, `discard_draft`).
+`upload_files`, `download_website`, `get_upload_url`, `import_upload`, `publish_draft`, `discard_draft`).
+
+**Which way:**
+
+- **Website built in the chat** (the default, also in Claude or ChatGPT without a terminal): send the files straight
+  to `upload_files` (section A). No ZIP, no curl.
+- **Big website in a local folder** (many images or videos, more than 4 MB together): pack a ZIP and upload it (sections 2 to 4).
 
 ## 0. Connector
 
@@ -26,10 +32,22 @@ Call `list_websites`.
 - One uploaded website: use it.
 - Several: ask which one.
 - None, or the user wants a new one: `create_website` with the name. It is free; after the first upload it runs as a free preview.
-- A website whose source is not `upload` was built with the WP Mike AI editor. It cannot be downloaded here; point the user to its `app_url`.
+- A website whose source is `ai` was built with the WP Mike AI. If its `plan.name` is `hosting`, work on it like an uploaded one: `download_website` first, then edit and upload. Its contact form script is not in the download (the hosting plan runs no server code), so replace the form with a mailto link or an external form service. If its plan is `ai`, it is edited online in the app; point the user to its `app_url`. Before buying, they can choose the hosting plan there instead.
 
 Remember the `website_id` in the project folder in `.wpmike.json` (`{"website_id": "..."}`) so later sessions skip this step.
 Add `.wpmike.json` to `.gitignore` if the folder is a git repository.
+
+## A. From the chat: `upload_files`
+
+1. Pick the website as in section 1. For a new one, skip `create_website`: `upload_files` without `website_id` but with `name` creates it.
+2. Call `upload_files` with every file of the site as `{path, content}`: `index.html` at the top, CSS and JS as text.
+   Images, fonts and other binary files go as `encoding: "base64"`. Prefer small SVGs or external image links to keep it small.
+   Up to 4 MB and 200 files per call; bigger sites go as a ZIP (section 4).
+3. For a change to an existing website, send only the changed files. The rest is kept from the open draft or the live version.
+   `delete` removes files, `replace_all: true` replaces the whole website with the files sent.
+4. The answer has the check report and `preview_url`. Show the link and the report as in section 5. If `status` is still
+   `processing`, call `get_website` every 5 seconds.
+5. The same rules as below apply (section 3): no PHP, no forms that post to the server, Impressum and Datenschutz for a business in Germany.
 
 ## 2. Pull the current version (only when needed)
 
@@ -56,7 +74,7 @@ Work in the project folder like on any static site. Hard rules of the hosting:
 
 Preview locally with any static server, for example `python3 -m http.server 8000` in the folder.
 
-## 4. Launch: upload a new version
+## 4. Launch from a local folder: upload a ZIP
 
 1. Pack and check: `python3 <skill folder>/scripts/pack.py <project folder>`.
    It writes `wpmike-upload.zip` next to the folder (not inside it), leaves out dotfiles, `node_modules` and the like,
@@ -76,7 +94,7 @@ From `get_website`:
 - The check report (`report`, with `issues`): list errors first, then hints, each with its fix. Offer to fix what you can in the local files. The report never changes files on the server.
 - Before the hosting is bought, the new version replaces the free preview right away: give the `live.url`.
   The free preview ends at `plan.preview_ends_at`. To keep it online the user buys hosting (`plan.price`) in the app: give `app_url`.
-- After the hosting is bought, the new version is a **draft**: give `draft.url` and ask the user to look at it.
+- After the hosting is bought, the new version is a **draft**: give `draft.url` (from `upload_files`: `preview_url`) and ask the user to look at it.
 
 ## 6. Publish the draft
 
