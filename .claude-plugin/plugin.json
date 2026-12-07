@@ -1,0 +1,7 @@
+{
+  "name": "wpmike-website",
+  "version": "1.0.0",
+  "description": "Build your website locally with Claude and launch or update it on WP Mike Websites with one command.",
+  "author": { "name": "WP Mike" },
+  "homepage": "https://apps.wpmike.com/websites/"
+}

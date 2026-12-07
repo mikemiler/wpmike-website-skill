@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wpmike": {
+      "type": "http",
+      "url": "https://apps.wpmike.com/websites/mcp"
+    }
+  }
+}
