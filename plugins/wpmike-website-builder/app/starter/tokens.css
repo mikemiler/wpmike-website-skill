@@ -1,0 +1,35 @@
+:root {
+  --color-bg: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-text: #2b2d2c;
+  --color-muted: #5d625f;
+  --color-heading: #161817;
+  --color-primary: #1f5c4a;
+  --color-on-primary: #ffffff;
+  --color-accent: #e3b23c;
+  --color-on-accent: #1b1708;
+  --color-deep: #14231d;
+  --color-on-deep: #f1f4f2;
+  --color-line: #d9dcd8;
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --weight-heading: 700;
+  --tracking-heading: -0.02em;
+  --text-hero: clamp(2.4rem, 5vw + 1rem, 4.5rem);
+  --text-h2: clamp(1.8rem, 2.5vw + 1rem, 2.9rem);
+  --text-h3: 1.35rem;
+  --text-lead: clamp(1.15rem, 0.6vw + 1rem, 1.4rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-section: clamp(4rem, 8vw, 7.5rem);
+  --container: 74rem;
+  --radius-button: 0.5rem;
+  --radius-card: 0.75rem;
+  --shadow: none;
+}

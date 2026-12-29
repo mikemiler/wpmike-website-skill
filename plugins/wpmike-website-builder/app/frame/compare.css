@@ -1,0 +1,4 @@
+body { display: flex; gap: 10px; margin: 0; background: #888; }
+figure { width: 380px; margin: 0; }
+img { display: block; width: 100%; }
+figcaption { padding: 4px; font: 600 16px/1.2 sans-serif; color: #fff; }

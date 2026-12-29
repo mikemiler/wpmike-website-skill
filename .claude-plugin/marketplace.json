@@ -9,6 +9,11 @@
       "name": "wpmike-website",
       "source": "./",
       "description": "Build your website locally with Claude and launch or update it on WP Mike Websites."
+    },
+    {
+      "name": "wpmike-website-builder",
+      "source": "./plugins/wpmike-website-builder",
+      "description": "Build a website for your business by picking from finished examples."
     }
   ]
 }
