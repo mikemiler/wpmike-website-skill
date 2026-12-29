@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine Websites</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/"><img class="brand-logo" src="/logo.png" width="30" height="30" alt=""><span id="appName"></span></a>
+  <p class="local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg><span id="local"></span></p>
+  <div class="topbar-right"><button class="account" type="button" id="account"></button></div>
+</header>
+<p class="stopped" id="stopped" role="alert" hidden></p>
+<main id="app"></main>
+<dialog class="dialog" id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

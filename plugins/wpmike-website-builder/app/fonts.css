@@ -1,0 +1,31 @@
+/* Self-hosted fonts, all under the SIL Open Font License 1.1, see fonts/OFL.txt. The browser only downloads the families a page really uses. */
+@font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url("fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/playfair-display.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Lora"; src: url("fonts/lora.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Archivo Condensed"; src: url("fonts/archivo-condensed.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("fonts/jost.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Beiruti"; src: url("fonts/beiruti.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Ysabeau Office"; src: url("fonts/ysabeau-office.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Roboto Slab"; src: url("fonts/roboto-slab.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Besley"; src: url("fonts/besley.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Besley"; src: url("fonts/besley-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Platypi"; src: url("fonts/platypi.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Platypi"; src: url("fonts/platypi-italic.woff2") format("woff2"); font-weight: 300 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Vollkorn"; src: url("fonts/vollkorn.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Vollkorn"; src: url("fonts/vollkorn-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-light-italic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cardo"; src: url("fonts/cardo.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cardo"; src: url("fonts/cardo-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Amatic SC"; src: url("fonts/amatic-sc.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }

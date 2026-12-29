@@ -24,6 +24,24 @@ claude mcp add --transport http wpmike https://apps.wpmike.com/websites/mcp
 **Claude desktop or claude.ai:** Settings > Connectors > Add custom connector, URL `https://apps.wpmike.com/websites/mcp`.
 To use the skill there, upload the folder `skills/wpmike-website` as a ZIP under Settings > Capabilities > Skills.
 
+## Website Builder
+
+A second plugin in this marketplace, for everybody who starts without a website: Claude shows finished examples, you pick one, and it builds all pages on your computer. It needs no other plugin.
+
+**Claude Code:**
+
+```
+/plugin marketplace add mikemiler/wpmike-website-skill
+/plugin install wpmike-website-builder@wpmike
+```
+
+To get new versions automatically, run `/plugin`, open Marketplaces, pick `wpmike` and turn on auto-update.
+
+**Claude app:** Plugins > Add > Add marketplace, enter `mikemiler/wpmike-website-skill`, turn on "Sync automatically" and add the plugin "wpmike-website-builder".
+Then click Code, choose Local and any folder, and type `/website`.
+
+Did you install it from a ZIP file before? Remove that one first, so that you do not have it twice. Your websites stay: they are in their own folders, not in the plugin.
+
 ## Use
 
 In your website folder, ask Claude for example:
@@ -40,6 +58,7 @@ Claude never buys anything for you and publishes a draft only when you say so.
 - `skills/wpmike-website/scripts/pack.py`: packs and checks the folder before the upload (Python 3, no extra packages).
 - `.mcp.json`, `.claude-plugin/`: Claude Code plugin with the WP Mike connector.
 - `assets/icon.png`: plugin icon.
+- `plugins/wpmike-website-builder/`: the Website Builder, a plugin of its own.
 
 Hosting rules: static files only (HTML, CSS, JS, images, fonts, videos, PDF), no PHP, at most 200 MB and 2,000 files.
 
@@ -58,6 +77,12 @@ The plugin runs no hooks and nothing in the background. Claude only contacts the
 - Privacy policy: https://apps.wpmike.com/privacy/
 - Terms: https://apps.wpmike.com/terms/
 - Support: https://apps.wpmike.com/websites/contact or mike@wp-mike.com
+
+## Release a new version of the Website Builder
+
+1. Change the code in `plugins/wpmike-website-builder/`.
+2. Raise `version` in `plugins/wpmike-website-builder/.claude-plugin/plugin.json`. Without a new number nobody gets the update. Do not add a `version` to `marketplace.json`.
+3. Merge into `main`. Everybody with automatic updates gets it with one of their next sessions.
 
 ## License
 

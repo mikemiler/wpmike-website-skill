@@ -1,0 +1,40 @@
+/* Basics that every website needs. Keep them, change how they look, and write the design below. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.6; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { color: var(--color-heading); font-family: var(--font-heading); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); line-height: 1.1; text-wrap: balance; hyphens: manual; overflow-wrap: normal; }
+/* Long German words: running text may be hyphenated. Headlines never break inside a word: size them for their longest word, &shy; shows where a very long one may be divided */
+p, li, dd, td, figcaption { hyphens: auto; hyphenate-limit-chars: 12 4 4; overflow-wrap: break-word; }
+h1 { font-size: var(--text-hero); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+img, svg { display: block; max-width: 100%; }
+img { width: 100%; height: auto; object-fit: cover; }
+a { color: inherit; hyphens: manual; } /* a hyphen in a mail address would be wrong */
+:target, section { scroll-margin-top: 5rem; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--space-m); }
+.section { padding-block: var(--space-section); }
+.skip { position: absolute; z-index: 9; left: -999rem; padding: var(--space-xs); background: var(--color-surface); }
+.skip:focus { left: 0; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--space-2xs) var(--space-m); border-radius: var(--radius-button); background: var(--color-primary); color: var(--color-on-primary); font-weight: 700; text-decoration: none; }
+.btn--secondary { background: transparent; color: var(--color-heading); box-shadow: inset 0 0 0 2px currentColor; }
+
+/* Navigation: a line of links, on a phone behind the button "Menü" (menu.js). A button for calling or writing is the last link in nav */
+.top { position: relative; z-index: 5; }
+.top__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-m); min-height: 4.5rem; }
+.top__name { padding-block: var(--space-2xs); font-family: var(--font-heading); font-size: var(--text-h3); font-weight: var(--weight-heading); text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-m); }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.menu { display: none; min-height: 44px; padding: 0 var(--space-xs); border: 2px solid currentColor; border-radius: var(--radius-button); background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+@media (max-width: 900px) {
+  .top__in:has(.menu:not([hidden])) { flex-wrap: nowrap; }
+  .top__name { flex: 1 1 0; line-height: 1.2; } /* a long name gets two lines, the menu button stays beside it */
+  .menu:not([hidden]) { display: block; }
+  .menu:not([hidden]) + nav { position: absolute; inset: 100% 0 auto; flex-direction: column; padding: var(--space-s) var(--space-m); background: var(--color-surface); color: var(--color-heading); }
+  .menu[aria-expanded="false"]:not([hidden]) + nav { display: none; }
+}

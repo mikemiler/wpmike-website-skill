@@ -1,0 +1,5 @@
+/* The small pages with content of other providers, in the look of the website. The code of the provider stays as it is. */
+body { background: transparent; color: var(--color-text); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; }
+iframe { display: block; max-width: 100%; border: 0; }
+iframe[src*="youtube"], iframe[src*="vimeo"] { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+iframe[src*="google.com/maps"] { width: 100%; }

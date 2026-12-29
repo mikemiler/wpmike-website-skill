@@ -1,0 +1,4 @@
+body { display: grid; grid-template-columns: repeat(4, 360px); gap: 10px; margin: 5px; background: #fff; }
+figure { margin: 0; }
+img { display: block; width: 360px; height: 272px; object-fit: contain; background: #e5e5e5; }
+figcaption { height: 28px; overflow: hidden; font: 600 16px/28px sans-serif; white-space: nowrap; text-overflow: ellipsis; }
