@@ -1,6 +1,8 @@
 {
   "name": "wpmike-website-builder",
-  "version": "1.5.0",
+  "displayName": "WP Mike Website Builder",
+  "version": "1.5.1",
   "description": "Build a website for your business by picking from finished examples. Runs on your computer, with a preview and simple controls next to the chat.",
-  "author": { "name": "Mike Miler" }
+  "author": { "name": "Mike Miler" },
+  "icon": "assets/icon.png"
 }

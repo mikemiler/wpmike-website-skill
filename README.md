@@ -1,32 +1,8 @@
-# WP Mike Website Skill
-
-Build your website locally with Claude and launch it on [WP Mike Websites](https://apps.wpmike.com/websites/):
-Claude pulls the current version, you change it together, and one command puts the new version online
-(as a draft once your hosting is active, so you can look at it before it goes live).
-
-## Install
-
-**Claude Code (plugin, includes the connector):**
-
-```
-/plugin marketplace add mikemiler/wpmike-website-skill
-/plugin install wpmike-website@wpmike
-```
-
-Then run `/mcp`, pick `wpmike` and sign in with the email address of your WP Mike account.
-
-**Only the connector** (Claude Code):
-
-```
-claude mcp add --transport http wpmike https://apps.wpmike.com/websites/mcp
-```
-
-**Claude desktop or claude.ai:** Settings > Connectors > Add custom connector, URL `https://apps.wpmike.com/websites/mcp`.
-To use the skill there, upload the folder `skills/wpmike-website` as a ZIP under Settings > Capabilities > Skills.
+# WP Mike for Claude
 
 ## Website Builder
 
-A second plugin in this marketplace, for everybody who starts without a website: Claude shows finished examples, you pick one, and it builds all pages on your computer. It needs no other plugin.
+The plugin of this marketplace, for everybody who wants a website: Claude shows finished examples, you pick one, and it builds all pages on your computer. It needs no other plugin.
 
 **Claude Code:**
 
@@ -37,12 +13,33 @@ A second plugin in this marketplace, for everybody who starts without a website:
 
 To get new versions automatically, run `/plugin`, open Marketplaces, pick `wpmike` and turn on auto-update.
 
-**Claude app:** Plugins > Add > Add marketplace, enter `mikemiler/wpmike-website-skill`, turn on "Sync automatically" and add the plugin "wpmike-website-builder".
+**Claude app:** Plugins > Add > Add marketplace, enter `mikemiler/wpmike-website-skill`, turn on "Sync automatically" and add the plugin "WP Mike Website Builder".
 Then click Code, choose Local and any folder, and type `/website`.
 
 Did you install it from a ZIP file before? Remove that one first, so that you do not have it twice. Your websites stay: they are in their own folders, not in the plugin.
 
-## Use
+## Skill and connector without the Website Builder
+
+For a website you already have as files. Do not use it together with the Website Builder, both answer to the same requests.
+
+Build your website locally with Claude and launch it on [WP Mike Websites](https://apps.wpmike.com/websites/):
+Claude pulls the current version, you change it together, and one command puts the new version online
+(as a draft once your hosting is active, so you can look at it before it goes live).
+
+### Install
+
+**Claude Code:**
+
+```
+claude mcp add --transport http wpmike https://apps.wpmike.com/websites/mcp
+```
+
+Then run `/mcp`, pick `wpmike` and sign in with the email address of your WP Mike account. For the skill, copy the folder `skills/wpmike-website` to `~/.claude/skills/`.
+
+**Claude desktop or claude.ai:** Settings > Connectors > Add custom connector, URL `https://apps.wpmike.com/websites/mcp`.
+To use the skill there, upload the folder `skills/wpmike-website` as a ZIP under Settings > Capabilities > Skills.
+
+### Use
 
 In your website folder, ask Claude for example:
 
@@ -56,7 +53,8 @@ Claude never buys anything for you and publishes a draft only when you say so.
 
 - `skills/wpmike-website/SKILL.md`: the workflow for Claude.
 - `skills/wpmike-website/scripts/pack.py`: packs and checks the folder before the upload (Python 3, no extra packages).
-- `.mcp.json`, `.claude-plugin/`: Claude Code plugin with the WP Mike connector.
+- `.claude-plugin/marketplace.json`: the marketplace, it offers only the Website Builder.
+- `.claude-plugin/plugin.json`, `.mcp.json`: the skill and the connector as a plugin, no longer in the marketplace.
 - `assets/icon.png`: plugin icon.
 - `plugins/wpmike-website-builder/`: the Website Builder, a plugin of its own.
 
@@ -64,7 +62,7 @@ Hosting rules: static files only (HTML, CSS, JS, images, fonts, videos, PDF), no
 
 ## Data and network access
 
-The plugin runs no hooks and nothing in the background. Claude only contacts these places, and only when you ask it to work on your website:
+This is about the skill and the connector. They run no hooks and nothing in the background. Claude only contacts these places, and only when you ask it to work on your website:
 
 - **WP Mike connector** at `https://apps.wpmike.com/websites/mcp`: signs you in (email code) and lists, creates, uploads, publishes or downloads the websites in your WP Mike account. It receives the files and details Claude passes to the tools, never your conversation.
 - **Website download** from `https://apps.wpmike.com/api/site-zip.php` (one-time link returned by `download_website`), fetched with `curl` into a temporary file.
